@@ -156,7 +156,8 @@ PAGES["chapter-1.html"] = chapter("chapter-1.html", "1", "Before you ship", "Bef
     <h2>Questions to ask your forwarder</h2>
     <ol>
       <li>When does it actually <strong>sail</strong>, not just get picked up? From which port?</li>
-      <li>Can I have an <strong>express or telex release</strong> instead of a paper original? Then nothing has to be couriered.</li>
+      <li><strong>What exact document or electronic authorization will let the destination office release my goods to me?</strong> Ask for a sea waybill or telex release instead of a paper original if you can. <a href="clear-container.html#before">Copy our pre-departure message</a></li>
+      <li>Which company is <strong>booking the ocean freight</strong> and will appear as shipper? It may not be the company that sold you the move.</li>
       <li>Who is your agent in Manila, and who are their contacts?</li>
       <li>What's included, and what will I pay on arrival?</li>
       <li>Are you on DTI's list of accredited sea-freight forwarders? See <a href="carriers.html">Carriers</a>.</li>
@@ -178,6 +179,7 @@ PAGES["chapter-2.html"] = chapter("chapter-2.html", "2", "On the water", "Your l
       <div class="card stack" style="gap:8px;font-size:16px"><h3 style="font-size:20px">Original (paper)</h3><span>It has to be couriered to you, signed on the back, and handed to the shipping line before release. If it's late, your container waits, and storage charges pile up.</span></div>
       <div class="card stack" style="gap:8px;font-size:16px;border:1.5px solid var(--blue)"><h3 style="font-size:20px">Telex / express release</h3><span>Released electronically. No courier and no lost paper. You usually sign a short Letter of Undertaking instead. <strong>Ask for this.</strong></span></div>
     </div>
+    <p style="font-size:16px">A <strong>draft</strong> bill only lets you check names and details. It doesn't prove which final document was issued. <a href="clear-container.html#documents">Compare draft, original, sea waybill and telex release</a></p>
     <p class="muted" style="font-size:16px">If a forwarder booked your shipment, there may be two bills of lading: theirs (a "house" B/L) and the shipping line's. In Manila you'll deal with the one where you're named as consignee.</p>
 
     <h2>Track it yourself</h2>

@@ -39,109 +39,204 @@
   <div class="stack" style="gap:12px">
     <p class="eyebrow">Step by step · Manila</p>
     <h1>How to Clear a Container of Household Goods in Manila</h1>
-    <p class="lead" style="max-width:none">You have an arrival notice on your phone, you've already paid your mover abroad, and now strangers are asking for documents. Here's who to contact, what to send, and what you may still owe.</p>
+    <p class="lead" style="max-width:none">"I already paid my mover." "MSC says I need the original bill of lading." "Can I unload my container at the pier?" If that's you, start here. This is what we wish someone had told us.</p>
   </div>
 
-  <section class="box box-amber stack" id="start" aria-labelledby="start-h" style="gap:12px">
-    <h2 id="start-h" style="font-size:26px">Start here: do these today</h2>
-    <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px">
-      <li>On your arrival notice, find the <strong>bill of lading (B/L) number</strong>, <strong>container number</strong>, <strong>port of discharge</strong>, and the <strong>carrier's import contact</strong>.</li>
-      <li><strong>Email the shipping line</strong> and ask them to confirm in writing: B/L release status, their charges, the container deposit, your last free day, and where to return the empty. <a href="#carrier-message" style="color:var(--amber-hd)">Copy our message</a></li>
-      <li><strong>Open a ticket with Customs (BOC)</strong> at your port, asking for an assessment and whether you qualify for returning-resident privileges. <a href="#boc-message" style="color:var(--amber-hd)">Copy our message</a></li>
-      <li>Start your <strong>valued inventory</strong> with photos. <a href="#inventory" style="color:var(--amber-hd)">See the example</a></li>
-      <li>Reread your <strong>signed mover's quote</strong>: where does their service end, and what's excluded?</li>
-      <li>Put three dates in your calendar: the <strong>discharge date</strong>, your <strong>last free day</strong>, and <strong>15 days after discharge</strong> (the customs filing deadline).</li>
-    </ol>
-    <p style="margin:0;font-size:15px">Work on the shipping line and Customs <strong>at the same time</strong>. Neither one waits for the other.</p>
+  <div class="grid" style="gap:14px">
+    <a class="card chapter-card" href="#before" style="border:1.5px solid var(--blue)"><span class="num">Path A</span><h3>My shipment hasn't left yet</h3><span>What to get in writing before it sails</span></a>
+    <a class="card chapter-card hot" href="#in-manila"><span class="num">Path B</span><h3>My container is already in Manila</h3><span>Who can fix the problem in front of you</span></a>
+  </div>
+
+  <!-- ================= PATH A ================= -->
+  <section id="before" class="stack" style="gap:14px">
+    <h2>My shipment hasn't left yet</h2>
+    <div class="box box-amber stack" style="gap:8px">
+      <strong style="font-size:18px">The one question that matters most</strong>
+      <span style="font-size:18px">"What <strong>exact document or electronic authorization</strong> will let the destination office release my goods to me?"</span>
+    </div>
+    <div class="card stack" style="gap:8px">
+      <strong>Get these in writing before it sails</strong>
+      <div class="folder">
+        <label><input type="checkbox"> The final document type: original bill of lading, sea waybill, or telex release</label>
+        <label><input type="checkbox"> Who holds any originals, and how they'll reach you</label>
+        <label><input type="checkbox"> Who arranges release at destination, and what it costs</label>
+        <label><input type="checkbox"> How the destination office will confirm it can release to you</label>
+        <label><input type="checkbox"> The name and contact of the company actually booking the ocean freight</label>
+        <label><input type="checkbox"> The exact delivery point in your quote (named warehouse, port, or your door) and who delivers there</label>
+        <label><input type="checkbox"> What the quote excludes: destination charges, duties, storage, delivery</label>
+        <label><input type="checkbox"> The consignee's name, spelled exactly as in the passport</label>
+      </div>
+      <span class="muted" style="font-size:15px">The company that sold you the move and the company listed as <strong>shipper</strong> on the bill of lading can be different. The shipper is usually the one who can change release instructions at origin, so get their contact details too.</span>
+    </div>
+    <div class="card prompt" id="predeparture-message">
+      <h3>Message to send your mover before sailing</h3>
+      <pre id="p-predeparture">Hi [MOVER NAME],
+
+Before my container sails, please confirm in writing:
+
+1. What final document will be issued for booking [BOOKING REFERENCE]: an original bill of lading, a sea waybill, or a telex release?
+2. If originals are issued, who will hold them, and how will they reach me or the destination office?
+3. Who will arrange release at the destination, and what will it cost?
+4. How will I get confirmation that the destination office can release the container to me?
+5. Which company is booking the ocean freight and will appear as shipper, and who is my contact there?
+6. Where exactly does your service end (named warehouse, port, or my door), and what is excluded?
+
+Thank you,
+[YOUR NAME]</pre>
+      <button type="button" class="btn btn-primary" data-copy="p-predeparture">Copy message</button>
+    </div>
+  </section>
+
+  <!-- ================= PATH B ================= -->
+  <section id="in-manila" class="stack" style="gap:14px">
+    <h2>My container is already in Manila</h2>
+    <p style="margin:0">First, work out <strong>who can actually fix</strong> the problem in front of you. It's often not the company you paid.</p>
+    <div class="tbl-wrap"><table class="tbl" style="font-size:15px;word-break:break-word">
+      <thead><tr><th scope="col">If the problem is…</th><th scope="col">Who can resolve it</th></tr></thead>
+      <tbody>
+        <tr><td>"MSC says I need the original bill of lading"</td><td>The <strong>forwarder named as shipper</strong>, who can request a telex release from the <strong>carrier at origin</strong>. The <strong>carrier's Philippine office</strong> confirms when it can see it.</td></tr>
+        <tr><td>"I already paid my mover. Why another bill?"</td><td>Check your <strong>mover's quote</strong> for exclusions. Destination charges are usually billed by the <strong>shipping line in the Philippines</strong>.</td></tr>
+        <tr><td>"I paid, but they say it isn't applied"</td><td>The <strong>shipping line's Finance team</strong>, with the invoice number and your proof of payment.</td></tr>
+        <tr><td>Container deposit</td><td>The <strong>shipping line</strong>, or the deposit system it uses, such as the Container Ledger Account (CLA)</td></tr>
+        <tr><td>Duties, taxes, returning-resident privileges</td><td>The <strong>Bureau of Customs (BOC)</strong>, through the District Collector of your port</td></tr>
+        <tr><td>Storage at the port, gate pass, unloading inside the port</td><td>The <strong>terminal operator</strong>, together with Customs</td></tr>
+        <tr><td>Your mover isn't answering</td><td>Go straight to the <strong>forwarder named as shipper</strong> on the bill of lading.</td></tr>
+      </tbody>
+    </table></div>
+
+    <section class="box box-amber stack" id="start" aria-labelledby="start-h" style="gap:12px">
+      <h3 id="start-h" style="font-size:22px">Do these today</h3>
+      <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px">
+        <li>On your arrival notice, find the <strong>bill of lading (B/L) number</strong>, <strong>container number</strong>, <strong>port of discharge</strong>, and the <strong>carrier's import contact</strong>.</li>
+        <li><strong>Email the shipping line</strong> to confirm in writing: release status, charges, container deposit, last free day, and where to return the empty. <a href="#carrier-message" style="color:var(--amber-hd)">Copy message</a></li>
+        <li>If they say you need originals, <strong>email the forwarder named as shipper</strong> today. <a href="#forwarder-message" style="color:var(--amber-hd)">Copy message</a></li>
+        <li><strong>Open a ticket with Customs</strong> at your port for an assessment. <a href="#boc-message" style="color:var(--amber-hd)">Copy message</a></li>
+        <li>Start your <strong>valued inventory</strong> with photos. <a href="#inventory" style="color:var(--amber-hd)">See example</a></li>
+        <li>Put your <strong>last free day</strong> and <strong>15 days after discharge</strong> (the customs filing deadline) in your calendar.</li>
+      </ol>
+      <p style="margin:0;font-size:15px">Work on the shipping line and Customs <strong>at the same time</strong>. Neither one waits for the other.</p>
+    </section>
   </section>
 
   <nav aria-label="On this page" class="card stack" style="gap:6px;font-size:16px">
-    <strong>On this page</strong>
-    <a href="#q1">1. "I paid my mover. Why is a shipping line contacting me?"</a>
-    <a href="#q2">2. "I have my arrival notice. What do I do first?"</a>
-    <a href="#q3">3. "What does the shipping line need?"</a>
-    <a href="#q4">4. "How do I ask Customs for an assessment?"</a>
-    <a href="#inventory">5. "How do I document what my used furniture is worth?"</a>
-    <a href="#q6">6. "Can I empty the container at the pier?"</a>
+    <strong>More detail on this page</strong>
+    <a href="#documents">Original, sea waybill, telex release: what's the difference?</a>
+    <a href="#charges">Who is charging me, and for what?</a>
+    <a href="#msc-steps">Shipping line steps, and free time</a>
+    <a href="#customs">Customs: informal entry, assessment, inventory</a>
+    <a href="#stripping">Can I unload my container at the pier?</a>
+    <a href="#case">Real case: "We paid the mover. Why was the container still on hold?"</a>
   </nav>
 
-  <p class="muted" style="margin:0;font-size:15px">Parts of this guide come from one family's shipment in November 2026. Those parts are labeled <strong>Case example</strong>: they show what happened to us, not a rule for everyone. Everything else links to an official source. Rules, fees and portals change, so confirm anything important with the office concerned.</p>
+  <p class="muted" style="margin:0;font-size:15px">Parts of this guide come from one family's shipment in November–December 2026, labeled <strong>Case example</strong>. They show what happened to us, not a rule for everyone. General guidance links to official sources. Rules, fees and portals change, so confirm anything important in writing with the office concerned.</p>
 
-  <!-- Q1 -->
-  <section id="q1" class="stack" style="gap:16px">
-    <h2>1. "I paid my mover. Why is a shipping line contacting me?"</h2>
-    <p style="margin:0">Because your mover's job usually ends before your container reaches your door. Here's a typical handoff, anonymized from a real shipment:</p>
-    <div class="card stack" style="gap:8px;font-size:16px">
-      <span class="eyebrow" style="font-size:12px">Case example</span>
-      <p style="margin:0">A family in [US STATE] paid a moving company to pack their home. The mover trucked the goods to a freight forwarder near [US PORT]. The forwarder booked the container with an ocean carrier and issued the paperwork. When the ship reached Manila, it was the <strong>carrier</strong>, not the mover, that emailed the arrival notice and asked for documents and payment.</p>
+  <!-- ================= DOCUMENTS ================= -->
+  <section id="documents" class="stack" style="gap:14px">
+    <h2>Original, sea waybill, telex release: what's the difference?</h2>
+    <p style="margin:0">The shipping line releases your container according to <strong>the document type on its own record</strong>, not what you were told or what a draft shows.</p>
+    <div class="grid" style="gap:12px">
+      <div class="card stack" style="gap:6px;font-size:16px">
+        <h3 style="font-size:20px">Draft bill of lading</h3>
+        <span><strong>What it's for:</strong> checking names, addresses, container number and description before the final is issued.</span>
+        <span><strong>Why it isn't enough:</strong> a draft can change. It doesn't prove which final document the carrier issued, or whether release has been authorized.</span>
+      </div>
+      <div class="card stack" style="gap:6px;font-size:16px">
+        <h3 style="font-size:20px">Original bill of lading</h3>
+        <span><strong>Who holds it:</strong> usually the shipper or forwarder at origin, until it's sent on.</span>
+        <span><strong>How release works:</strong> an original is presented or surrendered to the carrier, at destination or back at origin.</span>
+        <span><strong>If you only have a PDF:</strong> ask the carrier's destination office in writing whether it accepts it, and what else it needs.</span>
+        <span class="muted" style="font-size:15px">Why they exist: in a commercial sale, whoever holds the original controls the goods, so a buyer can pay before taking delivery. For a family moving its own furniture, that control mostly adds paperwork.</span>
+      </div>
+      <div class="card stack" style="gap:6px;font-size:16px">
+        <h3 style="font-size:20px">Original printed at destination</h3>
+        <span><strong>What it is:</strong> the carrier issues the original at its destination office instead of at origin.</span>
+        <span><strong>Get confirmed before arrival:</strong> that the destination office has it on record, who it'll be released to, what that person must bring, and any fee.</span>
+      </div>
+      <div class="card stack" style="gap:6px;font-size:16px">
+        <h3 style="font-size:20px">Sea waybill</h3>
+        <span><strong>How it works:</strong> no original to surrender. The carrier delivers to the named consignee, after its own identification, payment and other release checks.</span>
+      </div>
+      <div class="card stack" style="gap:6px;font-size:16px;border:1.5px solid var(--blue)">
+        <h3 style="font-size:20px">Telex release</h3>
+        <span><strong>Who asks:</strong> the shipper, at the port of loading.</span>
+        <span><strong>Who authorizes:</strong> the carrier at origin, usually once originals are surrendered there and any fee is paid.</span>
+        <span><strong>What destination needs:</strong> to see the release on its own system. Ask the destination office to confirm that in writing.</span>
+      </div>
     </div>
-    <div class="tbl-wrap"><table class="tbl" style="min-width:620px">
-      <thead><tr><th scope="col">Who</th><th scope="col">What they handle</th><th scope="col">You deal with them for</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Mover / freight forwarder (abroad)</th><td>Packing, export paperwork, booking the ship, ocean freight as quoted</td><td>The final B/L, proof freight is paid, release of originals</td></tr>
-        <tr><th scope="row">Ocean carrier (e.g. MSC)</th><td>Your container while it's theirs; local charges in the Philippines</td><td>B/L release, the delivery order, container deposit, free days, empty return</td></tr>
-        <tr><th scope="row">Bureau of Customs (BOC)</th><td>The declaration, inspection, duties and taxes, release from customs</td><td>Assessment, returning-resident privileges, permission to release</td></tr>
-        <tr><th scope="row">Terminal operator</th><td>Storage and handling inside the port</td><td>Storage and handling charges, the gate pass, any unloading inside the terminal</td></tr>
-        <tr><th scope="row">Trucker</th><td>The trip from the port to your home</td><td>Moving the container (or the loose goods), and returning the empty</td></tr>
-      </tbody>
-    </table></div>
-    <div class="box box-blue stack" style="gap:8px">
-      <strong>Check your signed quote</strong>
-      <span>Find the <strong>destination</strong> it covers (door, port or warehouse) and the <strong>exclusions</strong>. "Destination charges," "duties and taxes," "storage" and "delivery" are often excluded. A warehouse-to-warehouse or port-to-port quote can leave the final trip home for you to arrange separately.</span>
+    <div class="box box-blue stack" style="gap:8px;font-size:16px">
+      <strong>When a public webpage and your booking disagree</strong>
+      <span>MSC Philippines' public page (checked November 2026) describes sending an endorsed, scanned copy of an original bill for online delivery-order processing. In our case, MSC asked for the originals to be surrendered or a telex release arranged instead. If what you read online differs from what you're told about your shipment, reply in writing, quote the webpage, and ask which applies to your booking and why.</span>
+    </div>
+    <div class="card prompt" id="forwarder-message">
+      <h3>Message to the forwarder named as shipper</h3>
+      <pre id="p-forwarder">Hi [FORWARDER NAME],
+
+Please confirm the final document issued for booking [BOOKING REFERENCE] / B/L [B/L NUMBER].
+
+If originals were issued, who holds them?
+
+If you arranged a telex release, please send the carrier's confirmation and copy the destination office at [DESTINATION OFFICE EMAIL].
+
+Thank you,
+[YOUR NAME]</pre>
+      <button type="button" class="btn btn-primary" data-copy="p-forwarder">Copy message</button>
     </div>
   </section>
 
-  <!-- Q2 -->
-  <section id="q2" class="stack" style="gap:16px">
-    <h2>2. "I have my arrival notice. What do I do first?"</h2>
-    <div class="card stack" style="gap:10px">
-      <strong>Copy these from your arrival notice</strong>
-      <div class="folder">
-        <label><input type="checkbox"> Bill of lading (B/L) number</label>
-        <label><input type="checkbox"> Container number (4 letters + 7 digits)</label>
-        <label><input type="checkbox"> Port of discharge and pick-up terminal</label>
-        <label><input type="checkbox"> Vessel name and voyage</label>
-        <label><input type="checkbox"> Carrier's import email and phone</label>
-        <label><input type="checkbox"> Whether the B/L is "Original" or express/telex release</label>
-      </div>
+  <!-- ================= CHARGES ================= -->
+  <section id="charges" class="stack" style="gap:14px">
+    <h2>Who is charging me, and for what?</h2>
+    <div class="tbl-wrap"><table class="tbl" style="font-size:15px;word-break:break-word">
+      <thead><tr><th scope="col">Charge</th><th scope="col">Billed by</th><th scope="col">Refundable?</th></tr></thead>
+      <tbody>
+        <tr><td>The move you bought abroad</td><td>Your mover, per your quote</td><td>No</td></tr>
+        <tr><td>Destination (local) charges</td><td>The ocean carrier's Philippine office</td><td>No</td></tr>
+        <tr><td>Origin release fee (for a telex release, if needed)</td><td>The carrier at origin, often through the shipper</td><td>No</td></tr>
+        <tr><td>Container deposit</td><td>The carrier, or a deposit system such as CLA</td><td>Yes, after the empty is returned, minus any detention or damage</td></tr>
+        <tr><td>Duties and taxes</td><td>The Bureau of Customs</td><td>No, but you may qualify for an exemption</td></tr>
+        <tr><td>Storage and handling at the port</td><td>The terminal operator</td><td>No</td></tr>
+        <tr><td>Trucking</td><td>Your trucker</td><td>No</td></tr>
+      </tbody>
+    </table></div>
+    <div class="card stack" style="gap:8px">
+      <strong>Before you pay again, check for a duplicate</strong>
+      <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px">
+        <li><strong>Invoice number:</strong> is it the same invoice, or a new one?</li>
+        <li><strong>Payee:</strong> the same company, or a different office of it (US vs. Philippines)?</li>
+        <li><strong>Currency:</strong> dollars and pesos often mean different charges.</li>
+        <li><strong>Description:</strong> "local charges," "release fee" and "deposit" are different things.</li>
+      </ol>
+      <span class="muted" style="font-size:15px">If two look the same, ask in writing whether one replaces the other before you pay.</span>
     </div>
+  </section>
 
-    <h3>Three dates that sound alike</h3>
-    <div class="clocks">
-      <div class="clock"><strong style="font-size:22px">Estimated arrival</strong><span>The date the ship is <em>expected</em>. It often moves.</span></div>
-      <div class="clock"><strong style="font-size:22px">Actual arrival</strong><span>The date the ship really reaches the port. Your container may still be on board.</span></div>
-      <div class="clock amber"><strong style="font-size:22px">Discharge</strong><span>The date your container is unloaded. Free days and the 15-day customs filing deadline usually count from here. Ask for it in writing.</span></div>
-    </div>
+  <!-- ================= MSC STEPS / FREE TIME ================= -->
+  <section id="msc-steps" class="stack" style="gap:14px">
+    <h2>Shipping line steps, and free time</h2>
+    <p style="margin:0">With MSC Philippines, these were <strong>four separate approvals</strong> in our case. One being done didn't mean the next was.</p>
+    <ol class="steps" style="gap:12px">
+      <li><span class="dotnum">1</span><div><strong>Online account approved</strong><small>MSC's QWIIK account. Approval didn't link our shipment: the "Imports" list was empty at first.</small></div></li>
+      <li><span class="dotnum">2</span><div><strong>Delivery Order request submitted</strong><small>With the B/L copy, authorization letter, container guaranty, signatory's ID and proof of payment.</small></div></li>
+      <li><span class="dotnum">3</span><div><strong>Payment approved</strong><small>A bank slip uploaded during account verification didn't by itself show Finance applied it to the shipment invoice. We had to send it again for the release.</small></div></li>
+      <li><span class="dotnum amber">4</span><div><strong>Delivery Order and Container Release Order issued</strong><small>Only this means the carrier will let the container go. In our case, release was still on hold because of the bill's status.</small></div></li>
+    </ol>
+    <p class="muted" style="margin:0;font-size:15px">MSC's public list for online delivery orders: container guarantee, authorization letter, B/L copy, IDs of authorized signatories and representatives, and payment slips per its bills-payment instructions. <a href="https://www.msc.com/en/local-information/asia-pacific/philippines" rel="noopener" target="_blank">MSC Philippines local information</a>, checked November 2026. The <strong>container deposit</strong> is handled separately; MSC directed us to the Container Ledger Account (<a href="https://www.clap.ph/FAQ" rel="noopener" target="_blank">CLA FAQ</a>).</p>
 
-    <h3>Two tracks, at the same time</h3>
-    <div class="grid" style="gap:16px">
-      <div class="card stack" style="gap:8px">
-        <span style="font-size:14px;font-weight:600;color:var(--blue)">Track A</span>
-        <h3 style="font-size:20px">Carrier release</h3>
-        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px">
-          <li>Email the carrier (message below).</li>
-          <li>Get their invoice and pay it exactly as instructed.</li>
-          <li>Settle the container deposit.</li>
-          <li>Send what they ask for to release the B/L.</li>
-          <li>Receive the delivery order.</li>
-        </ol>
-      </div>
-      <div class="card stack" style="gap:8px">
-        <span style="font-size:14px;font-weight:600;color:var(--blue)">Track B</span>
-        <h3 style="font-size:20px">Customs</h3>
-        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px">
-          <li>Register on your port's BOC portal.</li>
-          <li>Open a ticket asking for an assessment (message below).</li>
-          <li>Send your inventory, photos and IDs.</li>
-          <li>Follow the instructions you get: inspection, payment, release.</li>
-          <li>Keep every official receipt.</li>
-        </ol>
-      </div>
+    <div class="card stack" style="gap:8px" id="free-time">
+      <strong>Free-time checklist</strong>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px">
+        <li>Get your <strong>last free day in writing</strong>, counted from the actual discharge date.</li>
+        <li>Ask whether that date <strong>includes returning the empty</strong>, or only collecting the full container.</li>
+        <li>Check the <strong>return depot and its hours</strong> on your Delivery Order.</li>
+        <li>Keep <strong>proof of the empty's return</strong>: the depot's receipt or interchange slip.</li>
+        <li>Holidays count against you: a holiday at origin and a different one in the Philippines can both eat into the same window.</li>
+        <li>An extension you asked for is <strong>pending until the carrier confirms it</strong> in writing.</li>
+      </ul>
+      <span class="muted" style="font-size:15px">Two kinds of daily charges can run at once: the carrier's <strong>demurrage</strong> (full container still at the port) or <strong>detention</strong> (container out of the port too long), and the terminal's <strong>storage</strong>. Ask each for its own free days. We don't list rates because they change and depend on your booking.</span>
     </div>
 
     <div class="card prompt" id="carrier-message">
       <h3>Message to the shipping line</h3>
-      <p class="muted" style="margin:0;font-size:15px">Send to the import email on your arrival notice. Replace everything in [BRACKETS].</p>
       <pre id="p-carrier">Subject: Import release – B/L [B/L NUMBER], container [CONTAINER NUMBER]
 
 Good day,
@@ -154,62 +249,20 @@ Vessel/voyage: [VESSEL / VOYAGE]
 Port of discharge: [PORT]
 
 Please confirm in writing:
-1. The release status of the B/L, and anything still needed to release it.
+1. The release status of the B/L on your record, and anything still needed to release it.
 2. Your local charges, with an invoice I can pay.
 3. The container deposit amount and how to settle it.
-4. The actual discharge date and my last free day before storage, demurrage or detention.
+4. The actual discharge date and my last free day, and whether it includes the empty return.
 5. Where and how to return the empty container, and what receipt proves the return.
-6. What I need to submit to get the delivery order.
 
 Thank you,
 [YOUR NAME]
 [YOUR MOBILE NUMBER]</pre>
       <button type="button" class="btn btn-primary" data-copy="p-carrier">Copy message</button>
     </div>
-  </section>
-
-  <!-- Q3 -->
-  <section id="q3" class="stack" style="gap:16px">
-    <h2>3. "What does the shipping line need?"</h2>
-    <p style="margin:0">Each carrier has its own process. Here's what one carrier publishes, and what actually happened to us.</p>
-
-    <div class="card stack" style="gap:10px">
-      <strong>What MSC Philippines lists for online delivery-order processing</strong>
-      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px">
-        <li>Container guarantee</li>
-        <li>Authorization letter (MSC's page says "for broker")</li>
-        <li>B/L copy</li>
-        <li>ID of the authorized signatories and representatives</li>
-        <li>Payment deposit slips, following their bills-payment instructions</li>
-      </ul>
-      <span class="muted" style="font-size:14px">Source: <a href="https://www.msc.com/en/local-information/asia-pacific/philippines" rel="noopener" target="_blank">MSC Philippines local information</a>, checked November 2026. MSC also says payments go through a Metrobank bills-payment facility, for the exact invoice amount, with the invoice reference as the account number.</span>
-    </div>
-
-    <div class="box box-blue stack" style="gap:10px">
-      <span class="eyebrow" style="font-size:12px">Case example · MSC Philippines · November 2026</span>
-      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px">
-        <li><strong>Two separate steps.</strong> Getting our account approved on MSC's online system (QWIIK) was one step. Requesting the delivery order was another.</li>
-        <li><strong>An approved account showed an empty "Imports" list.</strong> Approval didn't mean our shipment was linked to the account yet.</li>
-        <li>MSC asked us for a <strong>B/L copy, an authorization letter, a container guaranty, the signatory's ID, and proof of payment</strong>.</li>
-        <li><strong>A payment slip we uploaded during account verification still had to be sent again</strong> as part of the shipment release.</li>
-        <li>MSC directed us to the <strong>Container Ledger Account (CLA)</strong> for the container deposit, a separate system from MSC's own.</li>
-      </ul>
-    </div>
-
-    <h3>Three different kinds of money</h3>
-    <div class="tbl-wrap"><table class="tbl" style="min-width:600px">
-      <thead><tr><th scope="col">What</th><th scope="col">Paid to</th><th scope="col">Do you get it back?</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Carrier's local charges</th><td>The shipping line</td><td>No. It's a fee for their services in the Philippines.</td></tr>
-        <tr><th scope="row">Container deposit</th><td>The shipping line, or through CLA</td><td>Yes, after the empty container is returned, minus any detention or damage charges.</td></tr>
-        <tr><th scope="row">Duties and taxes</th><td>The Bureau of Customs</td><td>No. But you may qualify for an exemption; see question 4.</td></tr>
-      </tbody>
-    </table></div>
-    <p class="muted" style="margin:0;font-size:15px">About CLA: it's an online system for container deposits that shipping lines join voluntarily. Its FAQ says it covers container detention and damage charges, and aims to refund deposits within 3 working days after the shipping line approves. <a href="https://www.clap.ph/FAQ" rel="noopener" target="_blank">CLA FAQ</a>. We don't list amounts here because they change. Ask the carrier and CLA for the current figure in writing.</p>
 
     <div class="card prompt" id="no-broker-message">
-      <h3>If you have no broker: ask before you sign</h3>
-      <p class="muted" style="margin:0;font-size:15px">Carriers' forms often assume a broker. Send this before you upload anything.</p>
+      <h3>If you have no customs broker</h3>
       <pre id="p-nobroker">Good day,
 
 Re: B/L [B/L NUMBER], container [CONTAINER NUMBER]
@@ -220,13 +273,20 @@ Thank you,
 [YOUR NAME]</pre>
       <button type="button" class="btn btn-primary" data-copy="p-nobroker">Copy message</button>
     </div>
-    <p style="margin:0;font-size:16px">Signing a carrier's form <strong>as the consignee</strong> doesn't make you, or the signer, a customs broker. It's the owner of the goods dealing with the carrier. Whether MSC accepts a consignee's own letter, or another form, in place of a broker's authorization was <strong>still unconfirmed</strong> in our case. Ask them, and get the answer in writing.</p>
+    <p class="muted" style="margin:0;font-size:15px">Signing a carrier's form as the consignee doesn't make you a customs broker. Whether a carrier accepts a consignee's own letter instead of a broker's was unconfirmed in our case, so ask.</p>
   </section>
 
-  <!-- Q4 -->
-  <section id="q4" class="stack" style="gap:16px">
-    <h2>4. "How do I ask Customs for an assessment?"</h2>
-    <p style="margin:0">Customs works through online support tickets. You need a registered account before you can open one, and each ticket gets a number you can track.</p>
+  <!-- ================= CUSTOMS ================= -->
+  <section id="customs" class="stack" style="gap:14px">
+    <h2>Customs: informal entry, assessment, inventory</h2>
+    <div class="card stack" style="gap:8px;font-size:16px">
+      <strong>Why it's called "informal entry"</strong>
+      <span>It's an <strong>official filing procedure</strong>, not a shortcut. Under the Bureau of Customs' rules (CAO 02-2021), it covers personal and household effects not in commercial quantity, whether or not duties apply. At the port, the <strong>Informal Entry Division (IED)</strong> handles these filings.</span>
+      <span>Three decisions are separate: <strong>which route</strong> your filing takes, <strong>how your goods are valued</strong>, and <strong>whether you qualify</strong> for tax privileges.</span>
+    </div>
+
+    <h3>Asking for an assessment</h3>
+    <p style="margin:0">Customs works through online tickets. Register an account first.</p>
     <div class="tbl-wrap"><table class="tbl" style="font-size:15px;word-break:break-word">
       <thead><tr><th scope="col">Port</th><th scope="col">BOC portal</th></tr></thead>
       <tbody>
@@ -236,43 +296,34 @@ Thank you,
         <tr><td>Other ports</td><td><a href="https://client.customs.gov.ph/" rel="noopener" target="_blank">client.customs.gov.ph</a> (BOC Client Portal)</td></tr>
       </tbody>
     </table></div>
-    <p class="muted" style="margin:0;font-size:15px">Check which port your container is under on your arrival notice. The general BOC-CARES helpline is (02) 8705-6000.</p>
-
-    <div class="box box-blue stack" style="gap:10px">
+    <div class="box box-blue stack" style="gap:8px;font-size:16px">
       <span class="eyebrow" style="font-size:12px">Case example · MICP · November 2026</span>
-      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px">
-        <li>BOC-CARES told us to send our inquiry to the <strong>District Collector of the port concerned</strong>, which for our container was MICP.</li>
-        <li>The path we used: <strong>BOC Client Portal → Open a New Ticket → Office of the DISTRICT COLLECTOR</strong>.</li>
-        <li>We forgot one file. <strong>Replying on the same ticket with the passport PDF attached worked</strong>: it appeared in the ticket thread.</li>
-      </ul>
+      <span>BOC-CARES (Customs' help desk) gave us this route: <strong>Client Portal → Open a New Ticket → Office of the DISTRICT COLLECTOR → select the concerned port if prompted.</strong> Our container was at the Manila International Container Port; confirm your own port from your documents.</span>
+      <span>We forgot one file. <strong>Replying on the same ticket with the passport document attached worked.</strong></span>
     </div>
-    <ul style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px">
-      <li><strong>Save your ticket number</strong> somewhere you'll find it.</li>
-      <li>After uploading, <strong>check that each filename shows</strong> in the ticket.</li>
-      <li>An open ticket only confirms Customs <strong>received your inquiry</strong>. Clearance, an exemption decision and an assessment are separate outcomes, and each comes later.</li>
+    <ul style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">
+      <li>Save your ticket number, and check that each filename appears after uploading.</li>
+      <li>An open ticket only confirms Customs <strong>received</strong> your inquiry. Clearance, an exemption decision and an assessment come separately.</li>
     </ul>
-
     <div class="card prompt" id="boc-message">
       <h3>Ticket to the District Collector</h3>
-      <p class="muted" style="margin:0;font-size:15px">Attach your B/L, arrival notice, inventory with photos, and the documents in the checklist below.</p>
       <pre id="p-boc">Subject: Request for assessment – used household goods – B/L [B/L NUMBER], container [CONTAINER NUMBER]
 
 Good day,
 
-I am the consignee of a 20-foot container of used household goods:
+I am the consignee of a container of used household goods:
 
 Consignee: [YOUR FULL NAME, AS ON PASSPORT]
 B/L: [B/L NUMBER]
 Container: [CONTAINER NUMBER]
-Vessel/voyage: [VESSEL / VOYAGE]
-Port: [PORT, e.g. MICP]
+Port: [PORT]
 Discharge date: [DATE]
 My arrival in the Philippines: [DATE]
 
 I respectfully ask:
-1. Am I eligible for the returning-resident privilege on personal and household effects, given my arrival date and the shipment's arrival date?
-2. May I have an itemized assessment of any duties and taxes due?
-3. May I file and process this shipment personally as the consignee?
+1. May I have an itemized assessment of any duties and taxes due?
+2. May I file and process this shipment personally as the consignee?
+3. Which documents apply to my case, including for returning-resident privileges?
 4. If I need to appear in person, where, and what should I bring?
 
 Attached: [LIST YOUR ATTACHMENTS].
@@ -282,77 +333,97 @@ Thank you,
 [YOUR MOBILE NUMBER]</pre>
       <button type="button" class="btn btn-primary" data-copy="p-boc">Copy message</button>
     </div>
-    <p style="margin:0;font-size:16px">About returning-resident privileges: the official rules say the goods should arrive within 60 days of your return. If yours came months after you did, ask the District Collector, and the Department of Finance Revenue Office that issues the exemption, how they'll treat it. We can't promise eligibility. <a href="chapter-3.html#missed">What to try if you missed the window</a></p>
-  </section>
 
-  <!-- Q5 -->
-  <section id="inventory" class="stack" style="gap:16px">
-    <h2>5. "How do I document what my used furniture is worth?"</h2>
-    <p style="margin:0">Customs charges duties on what it decides your goods are worth today. A clear, honest inventory with photos is your best evidence.</p>
-    <div class="tbl-wrap"><table class="tbl" style="min-width:760px;font-size:15px">
-      <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Years owned</th><th scope="col">Cost when acquired</th><th scope="col">Estimated value today (used)</th><th scope="col">Photo</th></tr></thead>
+    <h3 id="inventory">Documenting what your used furniture is worth</h3>
+    <div class="tbl-wrap"><table class="tbl" style="min-width:700px;font-size:15px">
+      <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Years owned</th><th scope="col">Cost when acquired</th><th scope="col">Your estimate today (used)</th><th scope="col">Photo</th></tr></thead>
       <tbody>
         <tr><td>Used 3-seat fabric sofa</td><td>1</td><td>6</td><td>$[COST]</td><td>₱[VALUE]</td><td>sofa-01.jpg</td></tr>
-        <tr><td>Dining table with 6 chairs, bought secondhand</td><td>1 set</td><td>4</td><td>$[COST] (secondhand price)</td><td>₱[VALUE]</td><td>dining-01.jpg</td></tr>
+        <tr><td>Dining table and 6 chairs, bought secondhand</td><td>1 set</td><td>4</td><td>$[COST] (secondhand)</td><td>₱[VALUE]</td><td>dining-01.jpg</td></tr>
         <tr><td>Wooden bookshelf, received free</td><td>1</td><td>8</td><td>None (gift)</td><td>₱[VALUE]</td><td>shelf-01.jpg</td></tr>
         <tr><td>Framed prints, reproductions</td><td>2</td><td>5</td><td>Unknown</td><td>₱[VALUE]</td><td>prints-01.jpg</td></tr>
       </tbody>
     </table></div>
-    <ul style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px">
-      <li><strong>Use original photos.</strong> If you brightened one to make it readable, label it "edited for visibility" and keep the original.</li>
-      <li><strong>Secondhand or free items</strong> count too. Say how you got them.</li>
-      <li><strong>If you used a depreciation method</strong> to estimate values, say it's <em>your own estimate</em>. There's no fixed yearly depreciation rate we know of that Customs publishes for used household goods.</li>
-      <li><strong>If your detailed list differs from an earlier estimate</strong> (on a mover's form, say), show both figures and explain why they differ.</li>
+    <p class="muted" style="margin:0;font-size:14px">Swipe the table sideways on a phone.</p>
+    <ul style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px">
+      <li><strong>Your estimate is not the accepted value.</strong> Customs decides the value it uses; your list is your evidence.</li>
+      <li>Use original photos. If you brightened one, label it "edited for visibility" and keep the original.</li>
+      <li>If you used a depreciation method, call it <em>your own estimate</em>. We know of no fixed depreciation rate published by Customs for used household goods.</li>
+      <li><strong>If your item-by-item total differs from an earlier rough figure</strong> (on a mover's form, say), show both and explain why: the first was a quick estimate; the list counts each item.</li>
     </ul>
 
-    <div class="tbl-wrap"><table class="tbl" style="min-width:620px;font-size:15px">
-      <thead><tr><th scope="col">Document</th><th scope="col">What it's for</th><th scope="col">Our case</th></tr></thead>
+    <h3>Arrived months before your container?</h3>
+    <p style="margin:0">The official rules for returning residents (CMO 15-2017) say household goods should arrive within 60 days of the owner's return. If yours came later, ask the District Collector and the Department of Finance (DOF) Revenue Office how they'll treat your case. No one can promise eligibility in advance. <a href="chapter-3.html#missed">What to try if you missed the window</a></p>
+    <div class="tbl-wrap"><table class="tbl" style="font-size:15px;word-break:break-word">
+      <thead><tr><th scope="col">What this family sent (case example)</th><th scope="col">Why</th></tr></thead>
       <tbody>
-        <tr><td>Bill of lading</td><td>Proves the shipment and the consignee</td><td>Submitted</td></tr>
-        <tr><td>Arrival notice</td><td>Vessel, port and dates</td><td>Submitted</td></tr>
-        <tr><td>Itemized inventory with photos</td><td>Valuation</td><td>Submitted</td></tr>
-        <tr><td>Passport bio page</td><td>Identity; returning-resident inquiry</td><td>Submitted (added later on the same ticket)</td></tr>
-        <tr><td>Proof of your entry date (arrival stamp)</td><td>The 60-day rule</td><td>Relevant for the privilege</td></tr>
-        <tr><td>Citizenship or re-acquisition papers (if dual citizen)</td><td>Eligibility for the privilege</td><td>Relevant if it applies to you</td></tr>
-        <tr><td>PHED form (personal and household effects declaration)</td><td>Required for the returning-resident privilege under CMO 15-2017</td><td>Ask your port when to submit it</td></tr>
+        <tr><td>Bill of lading and arrival notice</td><td>The shipment and the consignee</td></tr>
+        <tr><td>Itemized inventory with photos</td><td>Valuation</td></tr>
+        <tr><td>Passport bio page (added later on the same ticket)</td><td>Identity, returning-resident inquiry</td></tr>
       </tbody>
     </table></div>
-    <p class="muted" style="margin:0;font-size:15px">"Our case" shows what we sent in our example. It isn't an official list for everyone. Ask your port exactly what it needs for your situation.</p>
+    <p class="muted" style="margin:0;font-size:15px">That's what one family sent, not an official list. Depending on your case, Customs may also ask for proof of your entry date, citizenship or re-acquisition papers, and the PHED (Personal and Household Effects Declaration) form named in CMO 15-2017. Ask your port.</p>
   </section>
 
-  <!-- Q6 -->
-  <section id="q6" class="stack" style="gap:16px">
-    <h2>6. "Can I empty the container at the pier and hire a truck for the furniture?"</h2>
-    <p style="margin:0">Unloading a container is called <strong>stripping</strong>. Doing it inside the port lets you skip hiring a container hauler for the whole box, but it needs permission, and you'll be charged for handling.</p>
-    <div class="grid" style="gap:16px">
-      <div class="card stack" style="gap:6px"><h3 style="font-size:20px">Container hauler</h3><span class="muted">A tractor-trailer that moves the <strong>loaded container</strong> out of the port to your home, then returns the empty.</span></div>
-      <div class="card stack" style="gap:6px"><h3 style="font-size:20px">Truck for loose goods</h3><span class="muted">A regular truck that carries your <strong>furniture and boxes</strong> after the container has been emptied at the port.</span></div>
+  <!-- ================= STRIPPING ================= -->
+  <section id="stripping" class="stack" style="gap:14px">
+    <h2>"Can I unload my container at the pier?"</h2>
+    <p style="margin:0">Unloading a container is called <strong>stripping</strong>. If it's allowed at an approved location, you can hire an ordinary truck for the loose furniture instead of a container hauler for the whole box.</p>
+    <div class="grid" style="gap:12px">
+      <div class="card stack" style="gap:6px"><h3 style="font-size:20px">Container hauler</h3><span class="muted">Moves the <strong>loaded container</strong> to your home, then returns the empty.</span></div>
+      <div class="card stack" style="gap:6px"><h3 style="font-size:20px">Truck for loose goods</h3><span class="muted">Carries your <strong>furniture and boxes</strong> after the container is emptied at an approved location.</span></div>
     </div>
-    <div class="box box-blue stack" style="gap:8px">
+    <div class="box box-blue stack" style="gap:6px;font-size:16px">
       <span class="eyebrow" style="font-size:12px">Case example · November 2026</span>
-      <span>The customs portal showed an option called <strong>"Office of the DepColl Operations / Request for Stripping."</strong> Seeing that option didn't mean we had permission to unload at the terminal. We requested unloading at the terminal, and <strong>approval was still pending</strong> when we wrote this.</span>
+      <span>The customs portal showed <strong>"Request for Stripping"</strong> (under Office of the DepColl Operations). Seeing the option wasn't permission. At the last point documented, the family had <strong>not received approval</strong>.</span>
     </div>
     <div class="card stack" style="gap:8px">
-      <strong>Questions to ask before you book a truck</strong>
+      <strong>Ask these before booking a truck</strong>
       <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px">
-        <li>Who approves stripping, and at what location?</li>
-        <li>Who is allowed to do the unloading: terminal workers, or my own helpers?</li>
-        <li>Can my chosen truck enter the terminal, and what pass does it need?</li>
-        <li>What handling or stripping charges apply, and who bills them?</li>
-        <li>Who records the empty container's return, and what receipt proves it?</li>
+        <li><strong>Authorization:</strong> who approves stripping, and in what form?</li>
+        <li><strong>Location:</strong> where exactly may it be done?</li>
+        <li><strong>Labor:</strong> terminal workers, or my own helpers?</li>
+        <li><strong>Charges:</strong> what handling or stripping fees apply, and who bills them?</li>
+        <li><strong>Truck access:</strong> can my truck enter, and what pass does it need?</li>
+        <li><strong>Empty return:</strong> who records it, and what receipt proves it?</li>
       </ol>
-      <span class="muted" style="font-size:15px">Ask Customs (on your ticket), the terminal operator, and the shipping line, since each controls part of this.</span>
+      <span class="muted" style="font-size:15px">Ask Customs (on your ticket), the terminal operator and the shipping line. Each controls part of this.</span>
     </div>
   </section>
 
-  <section class="box box-amber stack" style="gap:10px">
-    <h2 style="font-size:24px">Still open in our case</h2>
-    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
-      <li>Whether MSC accepts a consignee's own authorization letter. <strong>Ask:</strong> MSC import desk.</li>
-      <li>Whether stripping at the terminal is approved. <strong>Ask:</strong> the District Collector, on your ticket, and the terminal.</li>
-      <li>Eligibility for returning-resident privileges on a late shipment. <strong>Ask:</strong> the District Collector and the DOF Revenue Office.</li>
-    </ul>
-    <span>We'll update this page as answers come in.</span>
+  <!-- ================= CASE ================= -->
+  <section id="case" class="stack" style="gap:14px">
+    <h2>Real case: "We paid the mover. Why was the container still on hold?"</h2>
+    <p class="eyebrow" style="font-size:12px">Case example · Miami to Manila · November–December 2026</p>
+    <div class="card stack" style="gap:8px;font-size:16px">
+      <strong>Who was involved</strong>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
+        <li><strong>Omega Relocations</strong> quoted and sold the move.</li>
+        <li><strong>Express International Freight (EIFreight)</strong> appeared as shipper on MSC's bill.</li>
+        <li><strong>MSC</strong> carried the container, with offices in the US and the Philippines.</li>
+        <li>A private individual was the named consignee.</li>
+      </ul>
+      <span class="muted" style="font-size:15px">The quote was warehouse to warehouse. That matters if you want delivery to your house: check the <strong>exact named warehouse</strong>, <strong>who delivers there</strong>, and the <strong>exclusions</strong>. Everything after that warehouse is yours to arrange and pay for.</span>
+    </div>
+    <ol class="steps" style="gap:14px">
+      <li><span class="dotnum">1</span><div><strong>A draft bill</strong><small>The consignee received a draft bill marked "0 of Zero" originals. It named the consignee and had standard wording referring to both a sea waybill and a bill of lading. None of that showed which final document MSC issued.</small></div></li>
+      <li><span class="dotnum">2</span><div><strong>The forwarder gave an instruction</strong><small>Before sailing, EIFreight emailed MSC asking it to release and print the original bill at destination. A request to print an original in Manila is different from issuing a sea waybill or authorizing a telex release.</small></div></li>
+      <li><span class="dotnum">3</span><div><strong>Account and payment approved, release rejected</strong><small>In Manila, MSC approved the consignee's QWIIK account. The consignee submitted a Delivery Order request, and MSC approved the local invoice payment. MSC still rejected the release, because its record showed original bill of lading status.</small></div></li>
+      <li><span class="dotnum">4</span><div><strong>Two options, and a mismatch</strong><small>MSC Philippines offered two options: surrender the originals, or have the shipper arrange a telex release through the port of loading. MSC USA then said the final shipping instructions on its record didn't reflect the requested destination release. That's a documented mismatch; we don't know how it arose or who was at fault.</small></div></li>
+      <li><span class="dotnum">5</span><div><strong>A telex release fee</strong><small>MSC USA quoted US$100 for the telex release <em>in this booking</em>. EIFreight accepted the fee and authorized MSC to proceed. MSC USA also asked the Philippine office to confirm local payment, because the US office could only see payments made to MSC USA.</small></div></li>
+      <li><span class="dotnum amber">6</span><div><strong>Where it stands: December 1, 2026</strong><small>The consignee forwarded EIFreight's acceptance to MSC Manila and asked for confirmation and a free-time extension. As of this date, there's no confirmation that the US$100 was settled, that the release was transmitted, that Manila lifted the hold, that Customs cleared the shipment, or that the container was collected. We'll update this when we know.</small></div></li>
+    </ol>
+    <p class="muted" style="margin:0;font-size:14px">The US$100 fee was quoted for this one booking in November 2026. It isn't a published rate; ask for your own quote.</p>
+    <div class="box box-amber stack" style="gap:8px">
+      <strong style="font-size:18px">The takeaway</strong>
+      <span>Ask for the <strong>final issued document</strong>. Then follow the release all the way to the office that must act on it. These are three different updates:</span>
+      <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
+        <li>"The forwarder <strong>requested</strong> it."</li>
+        <li>"The carrier <strong>transmitted</strong> it."</li>
+        <li>"The destination office <strong>can see</strong> it."</li>
+      </ol>
+      <span>Only the third one moves your container.</span>
+    </div>
   </section>
 
   <section class="stack" style="gap:10px">
@@ -361,9 +432,10 @@ Thank you,
       <li><a href="https://www.msc.com/en/local-information/asia-pacific/philippines" rel="noopener" target="_blank">MSC Philippines: local information</a><span>Delivery-order requirements, payment procedure, import contacts</span></li>
       <li><a href="https://www.clap.ph/FAQ" rel="noopener" target="_blank">Container Ledger Account (CLA): FAQ</a><span>How the container deposit system works</span></li>
       <li><a href="https://client.customs.gov.ph/kb/faq.php?id=46" rel="noopener" target="_blank">BOC Customer Care Portal: registering an account</a><span>You need an account before opening a ticket</span></li>
+      <li><a href="https://customs.gov.ph/?p=12892" rel="noopener" target="_blank">BOC: informal entry rules (CAO 02-2021)</a><span>What qualifies for informal entry</span></li>
       <li><a href="https://customs.gov.ph/wp-content/uploads/2023/01/cmo-15-2017-Guidelines-on-the-Implementation-of-CAO-06-2016.pdf" rel="noopener" target="_blank">CMO 15-2017: returning residents' household goods (PDF)</a><span>The 60-day rule, PHED form, exemption limits</span></li>
     </ul>
-    <p class="muted" style="margin:0;font-size:14px">Last checked November 2026. Not legal advice.</p>
+    <p class="muted" style="margin:0;font-size:14px">Last updated December 1, 2026. Not legal advice.</p>
   </section>
 </div>
 
