@@ -213,3 +213,10 @@ figure.illus-fig figcaption{font-size:14px;color:var(--soft);margin-top:8px}
   .card{padding:20px}
 }
 @media print{.site-header,.site-footer,.side,.pager{display:none}}
+/* "In short" quick answers */
+.quick{background:var(--blue-bg2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:8px 0 24px}
+.quick h2{margin:0 0 8px;font-size:20px}
+.quick dl{margin:0}
+.quick dt{font-weight:700;margin-top:12px;color:var(--ink)}
+.quick dt:first-child{margin-top:0}
+.quick dd{margin:2px 0 0;color:var(--muted)}

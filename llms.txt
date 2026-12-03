@@ -1,0 +1,22 @@
+# Pauwi Na
+
+> Pauwi Na is a free, step-by-step guide for Filipino families shipping their household goods home to the Philippines by balikbayan container. It covers the returning-resident 60-day duty-free rule (limits of PHP 150,000 to PHP 350,000 depending on years abroad), the bill of lading, deadlines after arrival in Manila, clearing customs yourself or with a licensed broker, costs, and shipping lines. It was written by a family who moved home from North Carolina in 2026. It links official sources (CMTA RA 10863, CAO 06-2016, CMO 15-2017) and is not legal advice.
+
+Contact: hello@pauwina.com. Sister site: Aking Lupa (https://akinglupa.com), a guide to land ownership in the Philippines.
+
+## The guide
+- [Chapter 1: Before you ship](https://pauwina.com/chapter-1.html): consignee name, a valued inventory customs accepts, what not to pack, questions for your forwarder.
+- [Chapter 2: On the water](https://pauwina.com/chapter-2.html): original vs telex bill of lading, tracking, the arrival notice.
+- [Chapter 3: The 60-day rule](https://pauwina.com/chapter-3.html): duty-free limits, how families miss the window, what to do if you did.
+- [Chapter 4: Arrived in Manila](https://pauwina.com/chapter-4.html): free days, the 15-day filing deadline, abandonment after 30 days, first-week steps.
+- [Chapter 5: Customs, by yourself](https://pauwina.com/chapter-5.html): filing without a broker, assessment, broker fees and questions to ask.
+- [Chapter 6: Release and delivery](https://pauwina.com/chapter-6.html): getting the container home.
+
+## Tools
+- [Am I ready? checklist](https://pauwina.com/checklist.html)
+- [How to clear a container of household goods in Manila](https://pauwina.com/clear-container.html): step-by-step with copy-ready messages.
+- [Costs and duty estimator](https://pauwina.com/costs.html)
+- [Shipping lines and forwarders](https://pauwina.com/carriers.html)
+- [AI helper prompts](https://pauwina.com/ai-helper.html)
+- [Glossary and official links](https://pauwina.com/glossary.html)
+- [About and contact](https://pauwina.com/about.html)

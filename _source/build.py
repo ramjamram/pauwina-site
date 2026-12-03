@@ -1,10 +1,52 @@
 #!/usr/bin/env python3
 """Builds the Pauwi Na static site into ./site"""
-import os, shutil, html
+import os, shutil, html, json, hashlib, re
 
 SITE = "https://pauwina.com"
 OUT = os.path.join(os.path.dirname(__file__), "site")
 SRC = os.path.join(os.path.dirname(__file__), "src")
+if not os.path.isdir(SRC):  # source files live directly in _source/ in the repo
+    SRC = os.path.dirname(os.path.abspath(__file__))
+UPDATED = "2026-12-04"
+
+def _ver(name):
+    """Short content hash so browsers and the CDN load fresh CSS/JS after changes."""
+    with open(os.path.join(SRC, name), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+CSS_V, JS_V = _ver("style.css"), _ver("app.js")
+
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Pauwi Na", "url": SITE + "/",
+       "logo": SITE + "/assets/img/logo.svg", "email": "hello@pauwina.com",
+       "description": "A free guide for Filipino families shipping household goods home to the Philippines by balikbayan container."}
+
+def quick(pairs):
+    """Visible 'In short' answers; the same pairs feed the page's FAQPage structured data."""
+    rows = "".join(f"<dt>{q}</dt><dd>{a}</dd>" for q, a in pairs)
+    return f'<section class="quick" aria-labelledby="quick-h"><h2 id="quick-h">In short</h2><dl>{rows}</dl></section>'
+
+def _plain(t):
+    return html.unescape(re.sub(r"<[^>]+>", "", t))
+
+def schema_for(fname, title, desc, faq):
+    if fname == "404.html":
+        return ""
+    url = SITE + "/" + ("" if fname == "index.html" else fname)
+    graph = [ORG]
+    if fname == "index.html":
+        graph.append({"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Pauwi Na",
+                      "description": desc, "inLanguage": "en", "publisher": {"@id": SITE + "/#org"}})
+    else:
+        graph.append({"@type": "Article", "@id": url + "#article", "headline": _plain(title), "description": _plain(desc),
+                      "url": url, "inLanguage": "en", "dateModified": UPDATED,
+                      "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": url})
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": _plain(title), "item": url}]})
+    if faq:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": _plain(q), "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in faq]})
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{data}</script>'
 CHECKED = "November 2026"
 
 NAV = [
@@ -27,14 +69,15 @@ CHAPTERS = [
 ]
 
 
-def page(fname, title, desc, body, section=None, scripts=False):
+def page(fname, title, desc, body, section=None, scripts=False, faq=None):
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == section else ""}>{label}</a>'
         for href, label, key in NAV
     )
     canonical = SITE + "/" + ("" if fname == "index.html" else fname)
     full_title = title if fname == "index.html" else f"{title} | Pauwi Na"
-    js = '<script src="assets/app.js" defer></script>' if scripts else ""
+    js = f'<script src="assets/app.js?v={JS_V}" defer></script>' if scripts else ""
+    schema = schema_for(fname, title, desc, faq)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -59,8 +102,9 @@ def page(fname, title, desc, body, section=None, scripts=False):
   function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
 </script>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={CSS_V}">
 {js}
+{schema}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -94,7 +138,31 @@ ILLUS = {
 }
 
 
+CHAPTER_QA = {
+ "chapter-1.html": [
+  ("Whose name should go on the bill of lading?", "The person who will clear the container, named as consignee exactly as in their passport. Only a returning Filipino named there can claim the duty-free allowance."),
+  ("What should I not pack in a balikbayan container?", "Commercial quantities, medicines beyond small personal amounts, plants, seeds and soil (they need a Bureau of Plant Industry permit), pets, and vehicles without their own bill of lading and import permit."),
+ ],
+ "chapter-2.html": [
+  ("Should I get an original bill of lading or a telex release?", "Ask for a telex (express) release if you can. It's released electronically, so there's no paper original to courier, and no waiting while storage charges build up."),
+ ],
+ "chapter-3.html": [
+  ("What is the 60-day rule for returning Filipinos?", "Returning Filipinos can bring used household goods in duty- and tax-free, up to a limit, if the goods arrive within 60 days of the day they land in the Philippines."),
+  ("What are the duty-free limits?", "₱150,000 if you lived abroad 6 months to under 5 years, ₱250,000 for 5 to under 10 years, and ₱350,000 for 10 years or more."),
+  ("What if my container arrives after the 60 days?", "The customs rules don't describe an extension, but they don't forbid asking. Request the exemption in writing with proof the delay came from the shipping chain, and make sure your goods are valued fairly."),
+ ],
+ "chapter-4.html": [
+  ("What deadlines start when my container arrives in Manila?", "The shipping line's free days (often only a few), 15 days to file your customs declaration (you can ask for 15 more before the first 15 run out), and 30 days before uncollected goods can be treated as abandoned."),
+ ],
+ "chapter-5.html": [
+  ("Do I need a customs broker to clear household goods?", "No. If you're the consignee on the bill of lading, you can file the declaration yourself. A licensed broker helps if you can't be there or the shipment is complicated."),
+  ("How much duty will I pay on household goods?", "On goods above your exemption, customs sets a value and computes duty (about 15%) and VAT (12%). Ask for the computation in writing."),
+ ],
+}
+
+
 def chapter(fname, num, eyebrow_title, h1, lead, body, prev, nxt, desc):
+    faq = CHAPTER_QA.get(fname)
     if fname in ILLUS:
         src, alt = ILLUS[fname]
         body = f'    <img class="illus" src="assets/img/{src}" alt="{alt}" width="480" height="300" loading="lazy">\n' + body
@@ -112,11 +180,12 @@ def chapter(fname, num, eyebrow_title, h1, lead, body, prev, nxt, desc):
       <h1>{h1}</h1>
       <p style="font-size:20px;color:var(--muted)">{lead}</p>
     </div>
+{quick(faq) if faq else ""}
 {body}
     <div class="pager">{pv}{nx}</div>
   </article>
 </div>"""
-    return page(fname, f"Chapter {num}: {eyebrow_title}", desc, b, "guide")
+    return page(fname, f"Chapter {num}: {eyebrow_title}", desc, b, "guide", faq=faq)
 
 
 PAGES = {}
@@ -129,7 +198,7 @@ open(os.path.join(SRC, "home_body.html"), encoding="utf-8").read(), None)
 # ---------------- CHAPTER 1 ----------------
 PAGES["chapter-1.html"] = chapter("chapter-1.html", "1", "Before you ship", "Before the truck comes",
 "Most of the trouble at Manila customs starts right here, in your driveway. A few hours of paperwork now can save you weeks, and a lot of pesos, later.",
-"""    <h2>Decide whose name goes on it</h2>
+"""    <h2>Whose name should go on the bill of lading?</h2>
     <p>The person named as <strong>consignee</strong> on the bill of lading is the one who can clear the container. If someone in your family is a returning Filipino, put <em>their</em> name, exactly as it appears in their passport. Only they can claim the duty-free allowance.</p>
 
     <h2>Make the list customs actually wants</h2>
@@ -204,7 +273,7 @@ PAGES["chapter-2.html"] = chapter("chapter-2.html", "2", "On the water", "Your l
 # ---------------- CHAPTER 3 ----------------
 PAGES["chapter-3.html"] = chapter("chapter-3.html", "3", "The 60-day rule", "The 60-day rule nobody warns you about",
 "You've packed the container and booked your flight. Here's the part that decides whether you pay nothing at customs, or tens of thousands of pesos.",
-"""    <h2>What the rule says</h2>
+"""    <h2>What is the 60-day rule?</h2>
     <p>If you're a Filipino coming home after living abroad, the law lets you bring your used household goods in <strong>duty- and tax-free</strong>, up to a limit. There's a catch: the goods have to arrive within <strong>60 days of the day you land</strong>.</p>
     <p>The clock starts with <em>your</em> arrival stamp, not the day the container ships.</p>
     <div class="tbl-wrap"><table class="tbl">
@@ -217,7 +286,7 @@ PAGES["chapter-3.html"] = chapter("chapter-3.html", "3", "The 60-day rule", "The
     </table></div>
     <p class="muted" style="font-size:16px">A dependent spouse and children count too. Anything over the limit is taxed. You apply through the DOF Revenue Office for a Tax Exemption Indorsement, and declare your goods on the PHED form.</p>
 
-    <h2>How families miss it</h2>
+    <h2>How do families miss the 60-day window?</h2>
     <p>It's rarely carelessness. Your goods get picked up, sit in a warehouse, get trucked to a port in another state, then wait for a ship. From the US East Coast, the ocean trip alone can take two months.</p>
     <div class="card stack" style="gap:14px">
       <p class="muted" style="margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">A real timeline</p>
@@ -229,7 +298,7 @@ PAGES["chapter-3.html"] = chapter("chapter-3.html", "3", "The 60-day rule", "The
       </div>
     </div>
 
-    <h2>How to stay inside the window</h2>
+    <h2>How do I stay inside the 60 days?</h2>
     <p>Ship your container <strong>before you fly</strong>. Book pickup 6–8 weeks ahead of your flight, and ask the forwarder for the real sailing date, not just the pickup date. If the timing can't work, ask whether a West Coast port is faster.</p>
 
     <div class="box box-amber stack" id="missed">
@@ -312,7 +381,7 @@ PAGES["chapter-5.html"] = chapter("chapter-5.html", "5", "Customs, by yourself",
       <span>Don't pay and walk away angry. Ask how they reached the value, show your used values and receipts, and ask about filing a protest. The deadline is short, so ask on the spot.</span>
     </div>
 
-    <h2 id="broker">Do it yourself, or hire a broker?</h2>
+    <h2 id="broker">Do I need a customs broker, or can I do it myself?</h2>
     <p>The law doesn't require a broker if you're the consignee: you can file the declaration yourself. Here's how to decide.</p>
     <div class="tbl-wrap"><table class="tbl">
       <thead><tr><th scope="col" class="ok">Doing it yourself makes sense if…</th><th scope="col">A broker is worth it if…</th></tr></thead>
@@ -760,6 +829,31 @@ PAGES["404.html"] = page("404.html", "Page not found", "Page not found.",
 </div>""", None)
 
 
+LLMS = """# Pauwi Na
+
+> Pauwi Na is a free, step-by-step guide for Filipino families shipping their household goods home to the Philippines by balikbayan container. It covers the returning-resident 60-day duty-free rule (limits of PHP 150,000 to PHP 350,000 depending on years abroad), the bill of lading, deadlines after arrival in Manila, clearing customs yourself or with a licensed broker, costs, and shipping lines. It was written by a family who moved home from North Carolina in 2026. It links official sources (CMTA RA 10863, CAO 06-2016, CMO 15-2017) and is not legal advice.
+
+Contact: hello@pauwina.com. Sister site: Aking Lupa (https://akinglupa.com), a guide to land ownership in the Philippines.
+
+## The guide
+- [Chapter 1: Before you ship](https://pauwina.com/chapter-1.html): consignee name, a valued inventory customs accepts, what not to pack, questions for your forwarder.
+- [Chapter 2: On the water](https://pauwina.com/chapter-2.html): original vs telex bill of lading, tracking, the arrival notice.
+- [Chapter 3: The 60-day rule](https://pauwina.com/chapter-3.html): duty-free limits, how families miss the window, what to do if you did.
+- [Chapter 4: Arrived in Manila](https://pauwina.com/chapter-4.html): free days, the 15-day filing deadline, abandonment after 30 days, first-week steps.
+- [Chapter 5: Customs, by yourself](https://pauwina.com/chapter-5.html): filing without a broker, assessment, broker fees and questions to ask.
+- [Chapter 6: Release and delivery](https://pauwina.com/chapter-6.html): getting the container home.
+
+## Tools
+- [Am I ready? checklist](https://pauwina.com/checklist.html)
+- [How to clear a container of household goods in Manila](https://pauwina.com/clear-container.html): step-by-step with copy-ready messages.
+- [Costs and duty estimator](https://pauwina.com/costs.html)
+- [Shipping lines and forwarders](https://pauwina.com/carriers.html)
+- [AI helper prompts](https://pauwina.com/ai-helper.html)
+- [Glossary and official links](https://pauwina.com/glossary.html)
+- [About and contact](https://pauwina.com/about.html)
+"""
+
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -777,6 +871,8 @@ def main():
         f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     with open(os.path.join(OUT, ".htaccess"), "w") as f:
         f.write("ErrorDocument 404 /404.html\nRewriteEngine On\nRewriteCond %{HTTPS} off\nRewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]\nRewriteCond %{HTTP_HOST} ^www\\.(.*)$ [NC]\nRewriteRule ^(.*)$ https://%1/$1 [L,R=301]\n")
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write(LLMS)
     print("built", len(PAGES), "pages")
 
 
